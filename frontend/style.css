@@ -1,0 +1,73 @@
+/* ── Base ─────────────────────────────────── */
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+/* ── Nav Buttons ──────────────────────────── */
+.nav-btn {
+    height: 100%; padding: 0 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.875rem; font-weight: 600;
+    color: #64748b; background: none; border: none;
+    cursor: pointer; transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+}
+.nav-btn:hover { color: #0d9488; }
+.nav-btn.active-nav {
+    color: #0d9488;
+    border-bottom-color: #0d9488;
+}
+
+/* ── Form Elements ────────────────────────── */
+.form-label {
+    display: block; font-size: 0.75rem; font-weight: 700;
+    color: #64748b; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 0.375rem;
+}
+.form-input {
+    width: 100%; padding: 0.625rem 1rem;
+    border-radius: 0.75rem; border: 1px solid #e2e8f0;
+    font-size: 0.875rem; font-family: inherit;
+    transition: all 0.2s; outline: none;
+}
+.form-input:focus {
+    ring: 2px; border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
+}
+
+/* ── Modal ────────────────────────────────── */
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(15,23,42,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 60;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+}
+.modal-overlay.hidden { display: none; }
+
+/* ── Table Rows ───────────────────────────── */
+tbody tr { transition: background 0.15s; }
+tbody tr:hover { background: #f8fafc; }
+
+/* ── Action Buttons ───────────────────────── */
+.action-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2rem; height: 2rem; border-radius: 0.5rem;
+    border: none; cursor: pointer; transition: all 0.2s;
+    background: none; color: #94a3b8;
+}
+.action-btn:hover { color: #0d9488; background: #f0fdfa; }
+.action-btn.danger:hover { color: #dc2626; background: #fef2f2; }
+
+/* ── Page Transitions ─────────────────────── */
+.page-section { animation: fadeIn 0.3s ease-out forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Toast ─────────────────────────────────── */
+#toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── Empty State ──────────────────────────── */
+.empty-row td {
+    text-align: center; padding: 3rem 1rem;
+    color: #94a3b8; font-size: 0.875rem;
+}

@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ── Digital Wellness Design Tokens ──────────── */
+@theme {
+  --color-bg: #FDFCF8;
+  --color-sage: #E8EFE8;
+  --color-lavender: #EFEDF4;
+  --color-peach: #FFB7B2;
+  --color-peach-dark: #f5948d;
+  --color-text: #292524;
+  --color-text-muted: #78716C;
+  --color-text-light: #a8a29e;
+  --color-border: #e7e5e4;
+  --color-border-light: #f5f5f4;
+  --color-surface: #ffffff;
+  --color-danger: #ef4444;
+  --color-danger-bg: #fef2f2;
+  --color-success: #22c55e;
+  --color-success-bg: #f0fdf4;
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-cursive: 'Reenie Beanie', cursive;
+}
+
+/* ── Global Reset ───────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+
+/* ── SVG Noise Overlay ─────────────────────── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px;
+}
+
+/* ── Floating Background Blobs ─────────────── */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite;
+}
+.blob-sage {
+  width: 400px; height: 400px;
+  background: var(--color-sage);
+  top: -80px; left: -100px;
+  opacity: 0.6;
+}
+.blob-lavender {
+  width: 350px; height: 350px;
+  background: var(--color-lavender);
+  top: 40%; right: -120px;
+  opacity: 0.5;
+  animation-delay: -2s;
+}
+.blob-peach {
+  width: 300px; height: 300px;
+  background: var(--color-peach);
+  bottom: -60px; left: 30%;
+  opacity: 0.3;
+  animation-delay: -4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ── Reveal on Scroll ──────────────────────── */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-reveal { animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fadeInUp { animation: fadeInUp 0.5s ease-out forwards; }
+.animate-fadeIn { animation: fadeIn 0.3s ease-out forwards; }
+
+/* Stagger delays */
+.delay-1 { animation-delay: 80ms; }
+.delay-2 { animation-delay: 160ms; }
+.delay-3 { animation-delay: 240ms; }
+.delay-4 { animation-delay: 320ms; }
+.delay-5 { animation-delay: 400ms; }
+.delay-6 { animation-delay: 480ms; }
+
+/* ── Soft Containers ───────────────────────── */
+.card-soft {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(231, 229, 228, 0.5);
+  border-radius: 2rem;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* ── Accent font ───────────────────────────── */
+.font-cursive {
+  font-family: var(--font-cursive);
+}
+
+/* ── Focus Ring ─────────────────────────────── */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-peach);
+  outline-offset: 2px;
+}

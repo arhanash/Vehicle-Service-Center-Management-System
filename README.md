@@ -254,75 +254,75 @@ curl http://127.0.0.1:5000/vehicle
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Getting Started (Setup from Scratch)
+
+Follow these steps to set up the project on a new PC.
 
 ### Prerequisites
 
 - **Python 3.8+** — [Download](https://www.python.org/downloads/)
 - **MySQL 8.0+** — [Download](https://dev.mysql.com/downloads/)
-- A modern web browser (Chrome, Edge, Firefox)
+- **Node.js** (for React Frontend) — [Download Node.js](https://nodejs.org/)
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/vehicle-service-center.git
-cd vehicle-service-center
+git clone https://github.com/arhanash/Vehicle-Service-Center-Management-System.git
+cd Vehicle-Service-Center-Management-System
 ```
 
-### 2. Set Up the Database
+### 2. Set Up the Database (MySQL)
 
-Create the database in MySQL:
+We have provided a full database dump (`database_setup.sql`) which contains all 18 tables and dummy data.
 
-```sql
-CREATE DATABASE vehicleservicecenterdb;
-USE vehicleservicecenterdb;
-```
+1. Open your MySQL Command Line Client or MySQL Workbench.
+2. Create the empty database:
+   ```sql
+   CREATE DATABASE vehicleservicecenterdb;
+   USE vehicleservicecenterdb;
+   ```
+3. Import the SQL file. Open a terminal inside the project folder and run:
+   ```bash
+   mysql -u root -p vehicleservicecenterdb < database_setup.sql
+   ```
+   *(Enter your MySQL root password when prompted)*
 
-> **Note:** You need to create the 18 tables in MySQL with the schema described above. Use the table details section as reference for column names and types.
+### 3. Run the Backend (Python Flask)
 
-### 3. Configure Database Connection
+1. Open a terminal and navigate to the `backend` folder:
+   ```bash
+   cd backend
+   ```
+2. Install the required dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Important**: Open `backend/app.py` and verify that the `DB_CONFIG` matches your MySQL credentials (specifically the password, currently set to `'50906'`).
+4. Start the server:
+   ```bash
+   python app.py
+   ```
+   *The API will run on `http://127.0.0.1:5000`.*
 
-Edit `backend/app.py` and update the `DB_CONFIG` dictionary with your MySQL credentials:
+### 4. Run the Frontend (Modern React + Vite)
 
-```python
-DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'root',
-    'password': 'your_password',    # ← Change this
-    'database': 'vehicleservicecenterdb',
-    'port': 3306
-}
-```
+The recommended frontend is the modern React application located in the `frontend-react` folder.
 
-### 4. Install Backend Dependencies
+1. Open a **new** terminal window and navigate to the React folder:
+   ```bash
+   cd frontend-react
+   ```
+2. Install the Node dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the Vite development server:
+   ```bash
+   npm run dev
+   ```
+4. Open the local URL provided in the terminal (usually `http://localhost:5173/`) in your browser.
 
-```bash
-cd backend
-pip install -r requirements.txt
-```
-
-### 5. Start the Backend Server
-
-```bash
-python app.py
-```
-
-You should see:
-```
-=== Vehicle Service Center - Backend API Server ===
-=== Running on http://127.0.0.1:5000 ===
-```
-
-### 6. Launch the Frontend
-
-Open `frontend/index.html` directly in your browser, or serve it with a local server:
-
-```bash
-cd frontend
-python -m http.server 8080
-```
-
-Then visit: **http://localhost:8080**
+> **Alternative (Vanilla HTML/JS Frontend)**: If you prefer the basic version, open a terminal in the `frontend` folder, run `python -m http.server 8080`, and visit `http://localhost:8080`.
 
 ---
 
